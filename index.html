@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>สมาชิก UMI Deep Tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js" charset="utf-8"></script>
+<style>
+  /* ===== ตั้งค่า: แก้ 2 บรรทัดนี้หลังสร้าง LIFF และ Deploy Apps Script ===== */
+</style>
+<script>
+  const LIFF_ID = 'ใส่ LIFF ID เช่น 2001234567-AbCdEfGh';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwcfUL9IGron6nb_Y_XF6vPm2nQt9hASG7g4b19SPsp2ITnebGFL8OEflQj72PU7K6q/exec';
+</script>
+<style>
+  :root{--ivory:#F7F7F5;--mist:#EEF4F9;--blue:#63B0EA;--blue-d:#1F5F8B;--ink:#18232E;--navy:#1B2B3A;--sand:#C9A27E;--muted:#5D6B78;--line:#DDE5EC;--bad:#B3423A}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--ivory);color:var(--ink);font:15px/1.55 "Noto Sans Thai",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+  main{max-width:460px;margin:0 auto;padding:18px 16px 40px}
+  header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .logo{width:34px;height:34px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font:600 12px "Noto Serif Thai",serif;color:var(--blue-d)}
+  header b{font:600 17px "Noto Serif Thai",serif;letter-spacing:.2px}
+  header span{display:block;font-size:12px;color:var(--muted)}
+  h2{font:600 18px "Noto Serif Thai",serif;margin:22px 0 8px}
+  .muted{color:var(--muted)} .small{font-size:13px}
+  .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+  .note{background:var(--mist);border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0}
+  .warn{background:#FBF1EE;color:#7A2E27}
+  /* บัตรสมาชิก */
+  .card{border-radius:18px;padding:18px 18px 16px;color:#fff;position:relative;overflow:hidden;min-height:190px;box-shadow:0 8px 24px rgba(27,43,58,.18)}
+  .card::after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;border:2px solid rgba(255,255,255,.28)}
+  .card.Classic{background:linear-gradient(135deg,#2A6FA8,#63B0EA)}
+  .card.Silver{background:linear-gradient(135deg,#6E7A86,#B9C3CC)}
+  .card.Gold{background:linear-gradient(135deg,#9C7450,#C9A27E)}
+  .card.Platinum{background:linear-gradient(135deg,#1B2B3A,#3C5468)}
+  .card .tier{font:600 24px "Noto Serif Thai",serif;letter-spacing:.5px}
+  .card .who{margin-top:2px;font-size:14px;opacity:.92}
+  .card .pts{margin-top:22px;font-size:12px;opacity:.85}
+  .card .pts b{display:block;font:700 34px/1.1 "Noto Sans Thai";opacity:1}
+  .card .disc{position:absolute;right:18px;bottom:16px;text-align:right;font-size:12px;opacity:.9}
+  .card .disc b{display:block;font:700 22px "Noto Sans Thai"}
+  .bar{height:8px;background:var(--mist);border-radius:8px;overflow:hidden;margin:8px 0 4px}
+  .bar i{display:block;height:100%;background:var(--blue)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  td:last-child{text-align:right}
+  tr:last-child td{border-bottom:0}
+  .ben td:first-child{color:var(--muted)}
+  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+  input[type=text],input[type=tel],input[type=date]{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input:focus{outline:2px solid var(--blue);border-color:transparent}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13px}
+  .consent input{margin-top:4px;width:18px;height:18px;flex:none}
+  details{font-size:13px;color:var(--muted);margin-top:6px}
+  button{width:100%;font:600 16px "Noto Sans Thai";padding:13px;border:0;border-radius:12px;background:var(--blue-d);color:#fff;margin-top:16px}
+  button.ghost{background:transparent;color:var(--blue-d);border:1px solid var(--line)}
+  button:disabled{opacity:.5}
+  .err{color:var(--bad);font-size:13px;margin-top:8px;min-height:1em}
+  .center{text-align:center}
+  .spin{width:28px;height:28px;border:3px solid var(--mist);border-top-color:var(--blue);border-radius:50%;margin:60px auto 12px;animation:r 1s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<main>
+  <header><div class="logo">UMI</div><div><b>UMI Deep Tech Member</b><span>ระดับ คะแนน และสิทธิ์ของคุณ</span></div></header>
+  <div id="view"><div class="spin"></div><p class="center muted">กำลังโหลด…</p></div>
+</main>
+
+<script>
+const $view = document.getElementById('view');
+const params = new URLSearchParams(location.search);
+const DEMO = params.get('demo'); // ?demo=member | new | pending | rejected | early (ดูหน้าตาโดยไม่ต้องต่อ LINE)
+const fmt = n => Number(n || 0).toLocaleString('th-TH', { maximumFractionDigits: 0 });
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const thDate = d => { const [y, m, dd] = String(d).split('-'); return y ? `${+dd} ${['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][+m - 1]} ${(+y + 543) % 100}` : d; };
+
+const ERR = {
+  bad_phone: 'เบอร์โทรต้องเป็นตัวเลข 10 หลัก เช่น 0812345678',
+  bad_name: 'กรุณากรอกชื่อจริง',
+  no_consent: 'กรุณากดยินยอมเงื่อนไขก่อนสมัคร',
+  bad_token: 'เซสชัน LINE หมดอายุ กรุณาปิดแล้วเปิดหน้านี้ใหม่',
+  no_token: 'กรุณาเปิดหน้านี้จากแอป LINE',
+  not_setup: 'ระบบยังไม่พร้อม (แอดมินยังไม่ได้ตั้งค่า)',
+  network: 'เชื่อมต่อไม่ได้ กรุณาลองใหม่อีกครั้ง'
+};
+
+/* ---------- เรียก API ---------- */
+let idToken = '';
+async function api(body) {
+  if (DEMO) return demoApi(body);
+  let res;
+  try {
+    // text/plain เพื่อให้ Apps Script รับได้โดยไม่ติด CORS preflight
+    res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(Object.assign({ idToken }, body)) });
+  } catch (e) { return { ok: false, error: 'network' }; }
+  try { return await res.json(); } catch (e) { return { ok: false, error: 'network' }; }
+}
+
+/* ---------- หน้าจอ ---------- */
+function render(r) {
+  if (!r.ok) return showError(r.error);
+  if (r.state === 'new') return showRegister(r.lineName);
+  if (r.state === 'pending') return showMsg('รอแอดมินตรวจสอบ', 'เราได้รับข้อมูลแล้ว แอดมินจะตรวจสอบเบอร์โทรกับประวัติการสั่งซื้อภายใน 1 วันทำการ แล้วแจ้งกลับทางแชทนี้ค่ะ');
+  if (r.state === 'rejected') return showMsg('ยังไม่สามารถยืนยันสมาชิกได้', (r.note ? esc(r.note) + '<br>' : '') + 'กรุณาทักแชทแอดมินเพื่อตรวจสอบข้อมูลค่ะ');
+  if (r.state === 'member') return showMember(r.profile);
+  showError('network');
+}
+
+function showError(code) {
+  $view.innerHTML = `<div class="note warn">${esc(ERR[code] || 'เกิดข้อผิดพลาด (' + code + ')')}</div>
+    <button class="ghost" onclick="start()">ลองใหม่</button>`;
+}
+function showMsg(title, body) {
+  $view.innerHTML = `<h2>${title}</h2><div class="note">${body}</div>
+    <button class="ghost" onclick="closeApp()">กลับไปที่แชท</button>`;
+}
+
+function showRegister(lineName) {
+  $view.innerHTML = `
+  <h2>สมัครสมาชิก</h2>
+  <p class="muted small">ใช้เบอร์โทรเดียวกับที่เคยสั่งซื้อ ลูกค้าที่เคยซื้อแล้ว แอดมินจะตรวจสอบก่อนเปิดดูยอดซื้อสะสมและระดับ เพื่อป้องกันผู้อื่นเห็นข้อมูลของคุณ</p>
+  <div class="box">
+    <label for="f-name">ชื่อ–นามสกุล</label>
+    <input id="f-name" type="text" autocomplete="name" placeholder="ชื่อจริงตามที่เคยสั่งซื้อ เช่น สมใจ ใจดี">
+    <label for="f-phone">เบอร์โทรศัพท์</label>
+    <input id="f-phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="12" placeholder="0812345678">
+    <label for="f-bday">วันเกิด (ไม่บังคับ ใช้ส่งของขวัญวันเกิด)</label>
+    <input id="f-bday" type="date">
+    <div class="consent"><input id="f-ok" type="checkbox">
+      <label for="f-ok" style="margin:0;color:var(--ink)">ข้าพเจ้ายินยอมให้ บริษัท ยูมิ ดีพเทค จำกัด เก็บและใช้ชื่อ เบอร์โทร วันเกิด และประวัติการสั่งซื้อ เพื่อให้บริการสมาชิก คำนวณคะแนน และแจ้งสิทธิประโยชน์ผ่าน LINE</label></div>
+    <details><summary>อ่านเงื่อนไขสมาชิก</summary>
+      <p>ระดับสมาชิกคิดจากยอดซื้อสะสมต่อปี (ไม่รวมค่าส่งและรายการที่ยกเลิก) · คะแนนเริ่มสะสม 1 ม.ค. 2570 · 1 คะแนน = 1 บาท ใช้แลกส่วนลดผ่านแอดมิน · สิทธิ์สมาชิกใช้ร่วมกับเซ็ตโปรโมชันและระบบตัวแทนไม่ได้ · ขอดู แก้ไข หรือลบข้อมูล หรือยกเลิกความยินยอมได้ทุกเมื่อโดยทักแชทแอดมิน · บริษัทอาจปรับเงื่อนไขโดยแจ้งล่วงหน้า</p>
+    </details>
+    <button id="f-go">สมัครสมาชิก</button>
+    <div class="err" id="f-err"></div>
+  </div>`;
+  document.getElementById('f-go').onclick = async () => {
+    const btn = document.getElementById('f-go'), err = document.getElementById('f-err');
+    const body = {
+      action: 'register',
+      name: document.getElementById('f-name').value.trim(),
+      phone: document.getElementById('f-phone').value.replace(/\D/g, ''),
+      birthday: document.getElementById('f-bday').value,
+      consent: document.getElementById('f-ok').checked
+    };
+    if (body.name.length < 2) return (err.textContent = ERR.bad_name);
+    if (!/^0\d{9}$/.test(body.phone)) return (err.textContent = ERR.bad_phone);
+    if (!body.consent) return (err.textContent = ERR.no_consent);
+    btn.disabled = true; btn.textContent = 'กำลังสมัคร…'; err.textContent = '';
+    const r = await api(body);
+    if (!r.ok && ['bad_phone', 'bad_name', 'no_consent'].includes(r.error)) {
+      btn.disabled = false; btn.textContent = 'สมัครสมาชิก'; err.textContent = ERR[r.error]; return;
+    }
+    render(r);
+  };
+}
+
+function showMember(p) {
+  const b = p.benefits;
+  const measure = p.started ? p.total2570 : p.total2569;
+  const pct = p.next ? Math.min(100, Math.round(measure / (measure + p.next.need) * 100)) : 100;
+  const bills = (p.recent || []).map(x => `<tr><td>${thDate(x.date)}<div class="muted small">${fmt(x.amount)} บาท · ${esc(x.tier)}</div></td><td>+${fmt(x.points)}</td></tr>`).join('');
+  const adj = (p.recentAdj || []).map(x => `<tr><td>${thDate(x.date)}<div class="muted small">${esc(x.item)}</div></td><td>${x.points > 0 ? '+' : ''}${fmt(x.points)}</td></tr>`).join('');
+  $view.innerHTML = `
+  ${p.inProgram ? '' : `<div class="note warn">บัญชีนี้เป็นประเภท “${esc(p.customerType)}” ซึ่งไม่ร่วมโปรแกรมสมาชิก ส่วนลดและคะแนนด้านล่างจึงยังใช้ไม่ได้ ทักแชทแอดมินหากข้อมูลไม่ถูกต้องค่ะ</div>`}
+  ${p.started ? '' : `<div class="note">เริ่มสะสมคะแนนและใช้สิทธิ์ 1 ม.ค. 2570 · ระดับด้านล่างคิดจากยอดซื้อปี 2569 ของคุณ</div>`}
+  <div class="card ${esc(p.tier)}">
+    <div class="tier">${esc(p.tier)}</div>
+    <div class="who">${esc(p.name)} · ${esc(p.phoneMasked)}</div>
+    <div class="pts">คะแนนคงเหลือ<b>${fmt(p.points.balance)}</b></div>
+    <div class="disc">ส่วนลดสมาชิก<b>${b.discount ? b.discount + '%' : '–'}</b></div>
+  </div>
+
+  <div class="box">
+    ${p.next
+      ? `<div><b>ซื้อเพิ่มอีก ${fmt(p.next.need)} บาท</b> เพื่อขึ้นระดับ ${esc(p.next.tier)}</div>
+         <div class="bar"><i style="width:${pct}%"></i></div>
+         <div class="muted small">ยอดซื้อปี ${p.started ? '2570' : '2569'}: ${fmt(measure)} บาท${p.started ? '' : ' (ซื้อก่อนสิ้นปีเพื่อขึ้นระดับปี 2570)'}</div>`
+      : `<div><b>คุณอยู่ระดับสูงสุดแล้ว</b></div><div class="muted small">ยอดซื้อปี ${p.started ? '2570' : '2569'}: ${fmt(measure)} บาท</div>`}
+  </div>
+
+  <h2>สิทธิ์ของคุณ</h2>
+  <div class="box"><table class="ben">
+    <tr><td>ส่วนลดสมาชิก</td><td>${b.discount ? b.discount + '%' : 'ไม่มี'}</td></tr>
+    <tr><td>คะแนนสะสม</td><td>${b.rate} คะแนน / 100 บาท</td></tr>
+    <tr><td>ส่งฟรีเมื่อซื้อครบ</td><td>${fmt(b.freeShip)} บาท</td></tr>
+    <tr><td>ของแถมเมื่อซื้อครบ 1,500</td><td>${esc(b.gift || 'ไม่มี')}</td></tr>
+    <tr><td>ของขวัญวันเกิด</td><td>${esc(b.birthday)}</td></tr>
+  </table></div>
+
+  ${p.started ? `<h2>คะแนนล่าสุด</h2><div class="box">${bills || adj ? `<table>${bills}${adj}</table>` : '<p class="muted small" style="margin:0">ยังไม่มีรายการในปี 2570</p>'}</div>` : ''}
+  <p class="muted small center">ข้อมูล ณ ${thDate(p.updated)} · ยอดอัปเดตหลังแอดมินบันทึกออเดอร์ · ใช้คะแนนหรือสอบถาม ทักแชทแอดมินได้เลย</p>
+  <button class="ghost" onclick="closeApp()">กลับไปที่แชท</button>`;
+}
+
+function closeApp() { if (!DEMO && window.liff && liff.isInClient()) liff.closeWindow(); }
+
+/* ---------- เริ่มทำงาน ---------- */
+async function start() {
+  $view.innerHTML = '<div class="spin"></div><p class="center muted">กำลังโหลด…</p>';
+  if (DEMO) return render(await api({ action: 'me' }));
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
+    idToken = liff.getIDToken();
+    if (!idToken) return showError('no_token');
+  } catch (e) { return showError('no_token'); }
+  render(await api({ action: 'me' }));
+}
+
+/* ---------- ข้อมูลตัวอย่าง (?demo=...) ---------- */
+function demoApi(body) {
+  const member = { ok: true, state: 'member', profile: {
+    name: 'คุณสมใจ ใจดี', phoneMasked: '081-xxx-5013', inProgram: true, customerType: 'ลูกค้าทั่วไป',
+    started: DEMO !== 'early', tier: 'Gold', tierFrom: 'ยอดปี 2569',
+    benefits: { discount: 8, rate: 1.5, freeShip: 590, gift: 'กันแดด', birthday: 'กันแดด' },
+    total2569: 6480, total2570: 3920, points: { earned: 57, adjusted: -20, balance: 37 },
+    next: { tier: 'Platinum', need: DEMO === 'early' ? 3520 : 6080 },
+    recent: [{ date: '2027-02-03', amount: 1290, points: 18, tier: 'Gold' }, { date: '2027-01-12', amount: 2630, points: 39, tier: 'Gold' }],
+    recentAdj: [{ date: '2027-02-15', points: -20, item: 'ใช้คะแนนแลกส่วนลด' }], updated: DEMO === 'early' ? '2026-12-09' : '2027-02-16' } };
+  if (body.action === 'register') return Promise.resolve(member);
+  const map = { new: { ok: true, state: 'new', lineName: 'Somjai' }, pending: { ok: true, state: 'pending' }, rejected: { ok: true, state: 'rejected', note: '' } };
+  return new Promise(r => setTimeout(() => r(map[DEMO] || member), 300));
+}
+
+start();
+</script>
+</body>
+</html>
