@@ -53,6 +53,7 @@
   input:focus{outline:2px solid var(--blue);border-color:transparent}
   .consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13px}
   .consent input{margin-top:4px;width:18px;height:18px;flex:none}
+  .consent a{color:var(--blue-d)}
   details{font-size:13px;color:var(--muted);margin-top:6px}
   button{width:100%;font:600 16px "Noto Sans Thai";padding:13px;border:0;border-radius:12px;background:var(--blue-d);color:#fff;margin-top:16px}
   button.ghost{background:transparent;color:var(--blue-d);border:1px solid var(--line)}
@@ -81,7 +82,7 @@ const thDate = d => { const [y, m, dd] = String(d).split('-'); return y ? `${+dd
 const ERR = {
   bad_phone: 'เบอร์โทรต้องเป็นตัวเลข 10 หลัก เช่น 0812345678',
   bad_name: 'กรุณากรอกชื่อจริง',
-  no_consent: 'กรุณากดยินยอมเงื่อนไขก่อนสมัคร',
+  no_consent: 'กรุณาติ๊กยอมรับเงื่อนไขสมาชิกและประกาศความเป็นส่วนตัว (ช่องแรก) ก่อนสมัคร',
   bad_token: 'เซสชัน LINE หมดอายุ กรุณาปิดแล้วเปิดหน้านี้ใหม่',
   no_token: 'กรุณาเปิดหน้านี้จากแอป LINE',
   not_setup: 'ระบบยังไม่พร้อม (แอดมินยังไม่ได้ตั้งค่า)',
@@ -131,10 +132,10 @@ function showRegister(lineName) {
     <label for="f-bday">วันเกิด (ไม่บังคับ ใช้ส่งของขวัญวันเกิด)</label>
     <input id="f-bday" type="date">
     <div class="consent"><input id="f-ok" type="checkbox">
-      <label for="f-ok" style="margin:0;color:var(--ink)">ข้าพเจ้ายินยอมให้ บริษัท ยูมิ ดีพเทค จำกัด เก็บและใช้ชื่อ เบอร์โทร วันเกิด และประวัติการสั่งซื้อ เพื่อให้บริการสมาชิก คำนวณคะแนน และแจ้งสิทธิประโยชน์ผ่าน LINE</label></div>
-    <details><summary>อ่านเงื่อนไขสมาชิก</summary>
-      <p>ระดับสมาชิกคิดจากยอดซื้อสะสมต่อปี (ไม่รวมค่าส่งและรายการที่ยกเลิก) · คะแนนเริ่มสะสม 1 ม.ค. 2570 · 1 คะแนน = 1 บาท ใช้แลกส่วนลดผ่านแอดมิน · สิทธิ์สมาชิกใช้ร่วมกับเซ็ตโปรโมชันและระบบตัวแทนไม่ได้ · ขอดู แก้ไข หรือลบข้อมูล หรือยกเลิกความยินยอมได้ทุกเมื่อโดยทักแชทแอดมิน · บริษัทอาจปรับเงื่อนไขโดยแจ้งล่วงหน้า</p>
-    </details>
+      <label for="f-ok" style="margin:0;color:var(--ink)">ข้าพเจ้าได้อ่านและยอมรับ <a href="terms.html" target="_blank">เงื่อนไขสมาชิก</a> และรับทราบ <a href="privacy.html" target="_blank">ประกาศความเป็นส่วนตัว</a> ของ บริษัท ยูมิ ดีพเทค จำกัด ซึ่งจะเก็บและใช้ชื่อ เบอร์โทรศัพท์ วันเกิด ข้อมูลบัญชี LINE และประวัติการสั่งซื้อของข้าพเจ้า เพื่อให้บริการสมาชิก คำนวณระดับและคะแนน และติดต่อเรื่องสิทธิ์สมาชิก <span class="muted">(จำเป็น)</span></label></div>
+    <div class="consent"><input id="f-mkt" type="checkbox">
+      <label for="f-mkt" style="margin:0;color:var(--ink)">ข้าพเจ้ายินยอมรับข่าวสาร โปรโมชัน และข้อเสนอพิเศษจาก UMI Deep Tech ทาง LINE และยินยอมให้บริษัทและผู้รับจ้างทำการตลาดที่มีสัญญากับบริษัทใช้ข้อมูลของข้าพเจ้าเพื่อนำเสนอโฆษณาที่ตรงกับความสนใจ ข้าพเจ้ายกเลิกความยินยอมนี้ได้ทุกเมื่อโดยแจ้งทางแชท LINE หรือโทร 094-894-7136 <span class="muted">(ไม่บังคับ)</span></label></div>
+    <p class="muted small" style="margin:10px 0 0">สอบถามหรือใช้สิทธิเกี่ยวกับข้อมูลส่วนบุคคล โทร 094-894-7136</p>
     <button id="f-go">สมัครสมาชิก</button>
     <div class="err" id="f-err"></div>
   </div>`;
@@ -145,7 +146,8 @@ function showRegister(lineName) {
       name: document.getElementById('f-name').value.trim(),
       phone: document.getElementById('f-phone').value.replace(/\D/g, ''),
       birthday: document.getElementById('f-bday').value,
-      consent: document.getElementById('f-ok').checked
+      consent: document.getElementById('f-ok').checked,
+      marketing: document.getElementById('f-mkt').checked
     };
     if (body.name.length < 2) return (err.textContent = ERR.bad_name);
     if (!/^0\d{9}$/.test(body.phone)) return (err.textContent = ERR.bad_phone);
