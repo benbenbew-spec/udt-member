@@ -20,7 +20,14 @@
   html,body{margin:0;background:var(--ivory);color:var(--ink);font:15px/1.55 "Noto Sans Thai",system-ui,sans-serif;-webkit-text-size-adjust:100%}
   main{max-width:460px;margin:0 auto;padding:18px 16px 40px}
   header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-  .logo{width:34px;height:34px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font:600 12px "Noto Serif Thai",serif;color:var(--blue-d)}
+  .logo{height:38px;width:auto;display:block}
+  header .ttl{border-left:1px solid var(--line);padding-left:10px}
+  .sheet{position:fixed;inset:0;background:rgba(24,35,46,.45);display:none;z-index:50}
+  .sheet.on{display:flex;flex-direction:column;justify-content:flex-end}
+  .sheet .pane{background:#fff;border-radius:16px 16px 0 0;height:88vh;display:flex;flex-direction:column;overflow:hidden}
+  .sheet .sbar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font-weight:600}
+  .sheet .sbar button{width:auto;margin:0;padding:6px 14px}
+  .sheet iframe{flex:1;border:0;width:100%}
   header b{font:600 17px "Noto Serif Thai",serif;letter-spacing:.2px}
   header span{display:block;font-size:12px;color:var(--muted)}
   h2{font:600 18px "Noto Serif Thai",serif;margin:22px 0 8px}
@@ -67,7 +74,7 @@
 </head>
 <body>
 <main>
-  <header><div class="logo">UMI</div><div><b>UMI Deep Tech Member</b><span>ระดับ คะแนน และสิทธิ์ของคุณ</span></div></header>
+  <header><img class="logo" alt="UMI Deeptech" src="data:image/png;base64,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"><div class="ttl"><b>Member</b><span>ระดับ คะแนน และสิทธิ์ของคุณ</span></div></header>
   <div id="view"><div class="spin"></div><p class="center muted">กำลังโหลด…</p></div>
 </main>
 
@@ -120,6 +127,30 @@ function showMsg(title, body) {
     <button class="ghost" onclick="closeApp()">กลับไปที่แชท</button>`;
 }
 
+/* เปิดเงื่อนไข/นโยบายซ้อนบนหน้าเดิม ข้อมูลที่กรอกไว้ไม่หาย */
+function openDoc(a) {
+  saveDraft();
+  document.getElementById('doc-title').textContent = a.textContent;
+  document.getElementById('doc-frame').src = a.getAttribute('href');
+  document.getElementById('doc-sheet').classList.add('on');
+  return false;
+}
+function closeDoc() { document.getElementById('doc-sheet').classList.remove('on'); }
+const DRAFT_KEY = 'udt-reg-draft', DRAFT_IDS = ['f-name', 'f-phone', 'f-bday', 'f-ok', 'f-mkt'];
+function saveDraft() {
+  try {
+    const d = {};
+    DRAFT_IDS.forEach(id => { const el = document.getElementById(id); if (el) d[id] = el.type === 'checkbox' ? el.checked : el.value; });
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+  } catch (e) {}
+}
+function loadDraft() {
+  try {
+    const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || '{}');
+    DRAFT_IDS.forEach(id => { const el = document.getElementById(id); if (el && id in d) { if (el.type === 'checkbox') el.checked = d[id]; else el.value = d[id]; } });
+  } catch (e) {}
+}
+
 function showRegister(lineName) {
   $view.innerHTML = `
   <h2>สมัครสมาชิก</h2>
@@ -132,13 +163,15 @@ function showRegister(lineName) {
     <label for="f-bday">วันเกิด (ไม่บังคับ ใช้ส่งของขวัญวันเกิด)</label>
     <input id="f-bday" type="date">
     <div class="consent"><input id="f-ok" type="checkbox">
-      <label for="f-ok" style="margin:0;color:var(--ink)">ข้าพเจ้าได้อ่านและยอมรับ <a href="terms.html" target="_blank">เงื่อนไขสมาชิก</a> และรับทราบ <a href="privacy.html" target="_blank">ประกาศความเป็นส่วนตัว</a> ของ บริษัท ยูมิ ดีพเทค จำกัด ซึ่งจะเก็บและใช้ชื่อ เบอร์โทรศัพท์ วันเกิด ข้อมูลบัญชี LINE และประวัติการสั่งซื้อของข้าพเจ้า เพื่อให้บริการสมาชิก คำนวณระดับและคะแนน และติดต่อเรื่องสิทธิ์สมาชิก <span class="muted">(จำเป็น)</span></label></div>
+      <label for="f-ok" style="margin:0;color:var(--ink)">ข้าพเจ้าได้อ่านและยอมรับ <a href="terms.html" onclick="return openDoc(this)">เงื่อนไขสมาชิก</a> และรับทราบ <a href="privacy.html" onclick="return openDoc(this)">ประกาศความเป็นส่วนตัว</a> ของ บริษัท ยูมิ ดีพเทค จำกัด ซึ่งจะเก็บและใช้ชื่อ เบอร์โทรศัพท์ วันเกิด ข้อมูลบัญชี LINE และประวัติการสั่งซื้อของข้าพเจ้า เพื่อให้บริการสมาชิก คำนวณระดับและคะแนน และติดต่อเรื่องสิทธิ์สมาชิก <span class="muted">(จำเป็น)</span></label></div>
     <div class="consent"><input id="f-mkt" type="checkbox">
       <label for="f-mkt" style="margin:0;color:var(--ink)">ข้าพเจ้ายินยอมรับข่าวสาร โปรโมชัน และข้อเสนอพิเศษจาก UMI Deep Tech ทาง LINE และยินยอมให้บริษัทและผู้รับจ้างทำการตลาดที่มีสัญญากับบริษัทใช้ข้อมูลของข้าพเจ้าเพื่อนำเสนอโฆษณาที่ตรงกับความสนใจ ข้าพเจ้ายกเลิกความยินยอมนี้ได้ทุกเมื่อโดยแจ้งทางแชท LINE หรือโทร 094-894-7136 <span class="muted">(ไม่บังคับ)</span></label></div>
     <p class="muted small" style="margin:10px 0 0">สอบถามหรือใช้สิทธิเกี่ยวกับข้อมูลส่วนบุคคล โทร 094-894-7136</p>
     <button id="f-go">สมัครสมาชิก</button>
     <div class="err" id="f-err"></div>
   </div>`;
+  loadDraft();
+  DRAFT_IDS.forEach(id => { const el = document.getElementById(id); el.addEventListener('input', saveDraft); el.addEventListener('change', saveDraft); });
   document.getElementById('f-go').onclick = async () => {
     const btn = document.getElementById('f-go'), err = document.getElementById('f-err');
     const body = {
@@ -157,6 +190,7 @@ function showRegister(lineName) {
     if (!r.ok && ['bad_phone', 'bad_name', 'no_consent'].includes(r.error)) {
       btn.disabled = false; btn.textContent = 'สมัครสมาชิก'; err.textContent = ERR[r.error]; return;
     }
+    if (r.ok) { try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {} }
     render(r);
   };
 }
@@ -231,5 +265,8 @@ function demoApi(body) {
 
 start();
 </script>
+<div class="sheet" id="doc-sheet" onclick="if(event.target===this)closeDoc()"><div class="pane">
+  <div class="sbar"><span id="doc-title"></span><button class="ghost" onclick="closeDoc()">ปิด กลับไปกรอกต่อ</button></div>
+  <iframe id="doc-frame" title="เอกสาร"></iframe></div></div>
 </body>
 </html>
